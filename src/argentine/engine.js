@@ -135,5 +135,14 @@ function createEngine(DATA) {
   }
   return state;
  }
- return {byId,clone,defaultState,hasAnswered,placeScore,votesFor,affinity,leg,breaks,settingsErrors,allocate,schedule,evaluate,suggestions,formatTime,parseBackup,plusDays,nightsBetween};
+ const api={byId,clone,defaultState,hasAnswered,placeScore,votesFor,affinity,leg,breaks,settingsErrors,allocate,schedule,evaluate,suggestions,formatTime,parseBackup,plusDays,nightsBetween};
+ const planner=createPlanner(DATA,api);
+ api.planner=planner;
+ api.defaultState=()=>({...defaultState(),version:2,settings:{arrival:'2027-02-03',departure:'2027-02-17',maxDrive:6.5,confirmed:true},...planner.parseExtras({})});
+ api.parseBackup=input=>{
+  if(!input||![1,2].includes(input.version)||input.format!=='argentine-a9'||!input.state)throw Error('Sauvegarde incompatible. Utiliser une sauvegarde Argentine à 9 version 1 ou 2.');
+  const base=parseBackup({...input,version:1});
+  return {...base,version:2,...planner.parseExtras(input.version===2?input.state:{})};
+ };
+ return api;
 }

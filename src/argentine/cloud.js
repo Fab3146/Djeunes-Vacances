@@ -3,8 +3,8 @@
  'use strict';
  const clone=x=>JSON.parse(JSON.stringify(x));
  const equal=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
- function flatten(s){const out={settings:s.settings,selected:s.selected,notes:s.notes};for(const p of s.profiles){out['profile:'+p.id]=p.name;for(const [k,v]of Object.entries(p.votes))out[`vote:${p.id}:${k}`]=v;for(const[k,v]of Object.entries(p.themes))out[`theme:${p.id}:${k}`]=v;}return out;}
- function overlay(s,entries){s=clone(s);for(const [key,op]of Object.entries(entries)){const v=op.value,[kind,id,item]=key.split(':');if(['settings','selected','notes'].includes(key))s[key]=clone(v);else{const p=s.profiles.find(p=>p.id===id);if(!p)continue;if(kind==='profile')p.name=v;else{const target=kind==='vote'?p.votes:p.themes;if(v===null)delete target[item];else target[item]=v;}}}return s;}
+ function flatten(s){const out={settings:s.settings,selected:s.selected,notes:s.notes};if(s.version===2){out.planning=s.planning;out.chosen=s.chosen;for(const [kind,collection]of [['finalist',s.finalists],['ballot',s.ballots],['checks',s.checks]])for(const [id,value]of Object.entries(collection||{}))out[kind+':'+id]=value;}for(const p of s.profiles){out['profile:'+p.id]=p.name;for(const [k,v]of Object.entries(p.votes))out[`vote:${p.id}:${k}`]=v;for(const[k,v]of Object.entries(p.themes))out[`theme:${p.id}:${k}`]=v;}return out;}
+ function overlay(s,entries){s=clone(s);for(const [key,op]of Object.entries(entries)){const v=op.value,[kind,id,item]=key.split(':');if(['settings','selected','notes','planning','chosen'].includes(key))s[key]=clone(v);else if(['finalist','ballot','checks'].includes(kind)){const name={finalist:'finalists',ballot:'ballots',checks:'checks'}[kind];s[name]||={};if(v===null)delete s[name][id];else s[name][id]=clone(v);}else{const p=s.profiles.find(p=>p.id===id);if(!p)continue;if(kind==='profile')p.name=v;else{const target=kind==='vote'?p.votes:p.themes;if(v===null)delete target[item];else target[item]=v;}}}return s;}
  function create(options){
   let snapshot=clone(options.snapshot),pending={},conflicts=new Set(),busy=false,offline=false,timer=null;
   const request=options.fetch||fetch,storage=options.storage,key=options.key;
@@ -29,7 +29,7 @@
    emit(false);clearTimeout(timer);timer=setTimeout(flush,180);
   }
   async function response(method,body){
-   const res=await request(options.url,{method,cache:'no-store',headers:{'Content-Type':'application/json','X-Argentine-Client':'1'},...(body?{body:JSON.stringify(body)}:{})});
+   const res=await request(options.url,{method,cache:'no-store',headers:{'Content-Type':'application/json','X-Argentine-Client':'1','X-Argentine-Schema':'2'},...(body?{body:JSON.stringify(body)}:{})});
    const data=await res.json();return {res,data};
   }
   async function flush(){
@@ -56,14 +56,14 @@
    if(busy||Object.keys(pending).length)throw Error('Attendez la fin de l’enregistrement ou résolvez les saisies en attente.');
    busy=true;emit(false);
    try{
-    const {res,data}=await response('PUT',{backup:{format:'argentine-a9',version:1,state},revision});
+    const {res,data}=await response('PUT',{backup:{format:'argentine-a9',version:2,state},revision});
     if(res.status===409){reconcile(data.snapshot);throw Error('Le groupe a modifié ses réponses depuis cet aperçu. Importez de nouveau le fichier pour vérifier les changements.');}
     if(!res.ok)throw Error(data.error||'Restauration impossible.');
     snapshot=data;offline=false;return view();
    }finally{busy=false;emit();}
   }
   function resolve(keepMine){
-   for(const k of conflicts){if(keepMine)pending[k].version=snapshot.versions[k]||0;else delete pending[k];}
+   for(const k of conflicts){if(keepMine){pending[k].version=snapshot.versions[k]||0;if(k.startsWith('finalist:')&&pending[k].value){const id=k.split(':')[1];pending[k].value.revision=Math.max(pending[k].value.revision,snapshot.state.finalists?.[id]?.revision||0)+1;}}else delete pending[k];}
    conflicts.clear();emit();if(keepMine)flush();
   }
   reconcile(snapshot);

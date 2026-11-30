@@ -1,0 +1,124 @@
+{
+  "destination": {
+    "id": "realico",
+    "name": "Realicó · famille & pampa",
+    "region": "La Pampa",
+    "lat": -35.03333,
+    "lon": -64.25,
+    "days": [
+      2,
+      3
+    ],
+    "minNights": 2,
+    "effort": 0,
+    "tags": [
+      "relax",
+      "culture",
+      "food"
+    ],
+    "intro": "Une pause en famille au nord de La Pampa, entre place arborée, ancienne gare et horizons agricoles. Deux nuits permettent de prendre le temps de se retrouver sans réduire la visite à une simple halte routière.",
+    "feb": "En été, garder les balades pour le matin ou la fin de journée et réserver du temps à l’ombre. La visite familiale se programme avec les personnes qui vous accueillent ; le logement payant reste prévu tant qu’un accueil gratuit n’est pas confirmé.",
+    "activities": [
+      {
+        "name": "Une journée pour la famille",
+        "hours": 4,
+        "tip": "Repas et temps ensemble à convenir avec la famille. Garder le programme souple ; les dépenses de repas et de logement restent comptées séparément."
+      },
+      {
+        "name": "Place Hipólito Yrigoyen & ancienne gare",
+        "hours": 2,
+        "tip": "Balade tranquille dans le centre et autour de l’ancienne gare. Les photographies illustrent le patrimoine ; elles ne garantissent pas l’ouverture de bâtiments au public."
+      },
+      {
+        "name": "Parque de Flora Autóctona",
+        "hours": 1.5,
+        "tip": "Découverte des espaces verts et de la flore locale, selon les conditions d’accès. Privilégier les heures les moins chaudes et vérifier les informations auprès du tourisme municipal."
+      }
+    ],
+    "iconic": false,
+    "family": true,
+    "transit": false,
+    "distant": false,
+    "roadNote": "Au croisement des RN 188 et RN 35, Realicó peut s’étudier dans une boucle vers Merlo ou San Rafael, ou comme séjour accessible en bus. Le détour, les horaires et les nuits nécessaires sont calculés dans chaque proposition ; aucun hébergement familial gratuit n’est supposé.",
+    "sources": [
+      "https://turismo.lapampa.gob.ar/images/pdf/REALICO.pdf",
+      "https://realico.gob.ar/turismo/espacios-verdes",
+      "https://realico.gob.ar/turismo"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Tourisme La Pampa · plan et patrimoine de Realicó",
+      "url": "https://turismo.lapampa.gob.ar/images/pdf/REALICO.pdf",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "title": "Municipalité de Realicó · espaces verts",
+      "url": "https://realico.gob.ar/turismo/espacios-verdes",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "title": "Municipalité de Realicó · tourisme",
+      "url": "https://realico.gob.ar/turismo",
+      "checkedAt": "2026-11-30"
+    }
+  ],
+  "photos": [
+    {
+      "title": "Arrivée à Realicó par la RN 188",
+      "author": "Mardamaby",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrada_a_Realico_por_RN_188.jpg",
+      "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+      "path": "assets/realico/entrada.webp",
+      "sourceTitle": "Entrada a Realico por RN 188.jpg",
+      "width": 840,
+      "height": 630,
+      "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "title": "Ancienne gare de Realicó",
+      "author": "Santiago matamoro",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Realic%C3%B3.JPG",
+      "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+      "path": "assets/realico/estacion.webp",
+      "sourceTitle": "Estación Realicó.JPG",
+      "width": 750,
+      "height": 564,
+      "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "title": "Place centrale de Realicó",
+      "author": "Gonce",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Realico_plaza.jpg",
+      "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+      "path": "assets/realico/plaza.webp",
+      "sourceTitle": "Realico plaza.jpg",
+      "width": 840,
+      "height": 332,
+      "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+      "checkedAt": "2026-11-30"
+    },
+    {
+      "title": "Église face à la place centrale de Realicó",
+      "author": "Gonce",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Realico_igl.jpg",
+      "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+      "path": "assets/realico/iglesia.webp",
+      "sourceTitle": "Realico igl.jpg",
+      "width": 840,
+      "height": 630,
+      "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+      "checkedAt": "2026-11-30"
+    }
+  ]
+}

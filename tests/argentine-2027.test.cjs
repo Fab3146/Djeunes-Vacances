@@ -10,11 +10,11 @@ const PHOTOS = JSON.parse(extract('photo-data'));
 const E = vm.runInNewContext(extract('trip-engine') + '\nTripEngine;', { DATA });
 const plain = x => JSON.parse(JSON.stringify(x));
 const template = id => DATA.templates.find(t => t.id === id);
-const backup = state => ({ format: 'argentine-a9', version: 1, state });
+const backup = state => ({ format: 'argentine-a9', version: state.version, state });
 
-test('50 destinations avec galeries autonomes, licences et activités', () => {
+test('51 destinations avec galeries autonomes, licences et activités', () => {
   const places = DATA.destinations.filter(d => !d.hidden);
-  assert.equal(places.length, 50);
+  assert.equal(places.length, 51);
   for (const d of places) {
     const images = PHOTOS[d.id]?.images;
     assert.ok(images?.length >= 3 && images.length <= 4, d.id + ' : 3–4 photos');
@@ -36,7 +36,7 @@ test('50 destinations avec galeries autonomes, licences et activités', () => {
 test('9 profils vierges, dates et absence de faux votes', () => {
   const s = E.defaultState();
   assert.equal(s.profiles.length, 9);
-  assert.equal(E.nightsBetween(s.settings.arrival, s.settings.departure), 12);
+  assert.equal(E.nightsBetween(s.settings.arrival, s.settings.departure), 14);
   assert.equal(E.votesFor(s, 'mendoza').average, null);
   assert.equal(E.affinity(s, [{ id: 'mendoza', nights: 3 }]).score, null);
 });
@@ -74,7 +74,7 @@ test('chaque répondant a le même poids, indépendamment du nombre de votes', (
 });
 
 test('les propositions par défaut respectent nuits, dates, conduite et retour', () => {
-  const s = E.defaultState(), result = E.suggestions(s);
+  const s = E.defaultState();s.settings={arrival:'2027-02-04',departure:'2027-02-16',maxDrive:5,confirmed:false};const result = E.suggestions(s);
   assert.equal(result.valid.length, 3);
   assert.equal(new Set(result.valid.map(r => r.templateId)).size, 3);
   for (const r of result.all) {
@@ -106,7 +106,7 @@ test('le classement change avec les préférences et un vœu éloigné est exclu
 });
 
 test('Cuyo devient compatible seulement avec une limite suffisante', () => {
-  const s = E.defaultState();
+  const s = E.defaultState();s.settings.maxDrive=5;
   assert.ok(E.suggestions(s).rejected.some(r => r.templateId === 'cuyo'));
   s.settings.maxDrive = 6;
   assert.ok(E.suggestions(s).all.some(r => r.templateId === 'cuyo'));
@@ -133,7 +133,7 @@ test('les modifications signalent les nuits manquantes, excédentaires et minima
 });
 
 test('remplacer une étape recalcule ses deux trajets, sans symétrie artificielle', () => {
-  const s = E.defaultState(), r = E.allocate(s, template('cote'));
+  const s = E.defaultState();s.settings.maxDrive=5;const r = E.allocate(s, template('cote'));
   r.stops[2].id = 'carilo';
   assert.equal(E.evaluate(s, r).feasible, true);
   r.stops[3].id = 'necochea';
@@ -190,7 +190,7 @@ test('une sauvegarde invalide ne doit pas être appliquée partiellement', () =>
 
 
 test('12 circuits consultables, compatibles en premier et trois favoris seulement', () => {
-  const result=E.suggestions(E.defaultState());
+  const s=E.defaultState();s.settings={arrival:'2027-02-04',departure:'2027-02-16',maxDrive:5,confirmed:false};const result=E.suggestions(s);
   assert.equal(DATA.templates.length, 12);
   assert.equal(result.catalog.length, 12);
   assert.equal(result.all.length, 8);
@@ -234,7 +234,7 @@ test('un trajet manquant reste incompatible et est expliqué', () => {
 test('les anciennes sauvegardes version 1 conservent profils et circuits', () => {
   const old=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','argentine-v1.json'),'utf8'));
   const imported=E.parseBackup(old);
-  assert.deepEqual(plain(imported),old.state);
+  for(const key of ['active','profiles','settings','selected','notes'])assert.deepEqual(plain(imported[key]),old.state[key]);assert.equal(imported.version,2);
   assert.ok(E.evaluate(imported,imported.selected).feasible);
   const exported=JSON.stringify(backup(imported));
   assert.ok(!exported.includes('data:image'));
@@ -257,10 +257,10 @@ test('zoom, déplacement et recentrage restent finis sans modifier les coordonn�
   assert.ok(map.fit([]).every(Number.isFinite));
 });
 
-test('scripts intégrés valides, HTML sous 12 Mo, sans dépendance réseau', () => {
+test('scripts intégrés valides, HTML sous 13 Mo, sans dépendance réseau', () => {
   new vm.Script(extract('trip-engine'));
   new vm.Script(extract('trip-map'));
-  new vm.Script(extract('trip-app'));
-  assert.ok(Buffer.byteLength(html)<12*1024*1024);
+  new vm.Script(extract('trip-app'));new vm.Script(extract('trip-decision'));
+  assert.ok(Buffer.byteLength(html)<13*1024*1024);
   assert.ok(!/__DATA__|__PHOTOS__|__MAP__|__APP__/.test(html));
 });

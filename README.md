@@ -1,6 +1,6 @@
 # Argentine à 9
 
-Outil collaboratif pour préparer un voyage en Argentine en février 2027 : 50 destinations, 155 photos créditées, 12 circuits documentés, neuf profils, synthèse des envies, grande carte et carnet imprimable.
+Outil collaboratif pour préparer un voyage en Argentine en février 2027 : 51 destinations, 159 photos créditées, 12 circuits documentés, neuf profils, synthèse des envies, grande carte et carnet imprimable.
 
 ## Application en ligne
 
@@ -38,10 +38,26 @@ Le script n’écrase jamais un voyage déjà importé. Il écrit le lien dans `
 
 Les données éditoriales sont dans `data/argentine/base.json` et `enrichment.json`. Le code de l’interface et du moteur est dans `src/argentine/`. Les photographies sont sous `public/photos/`, avec crédits et licences dans les manifestes. `npm run build:catalog` génère le catalogue, les scripts publics et `argentine-2027.html` depuis ces mêmes sources.
 
-Le HTML autonome reste utilisable hors connexion, avec export/import JSON version 1. Ses réponses sont locales ; celles du site en ligne sont partagées. Un export en ligne peut être importé dans le HTML et réciproquement. En ligne, une restauration JSON remplace la préparation commune après aperçu et confirmation, avec contrôle de version.
+Le HTML autonome reste utilisable hors connexion, avec export/import JSON version 2 (importe aussi la version 1). Ses réponses sont locales ; celles du site en ligne sont partagées. Un export en ligne peut être importé dans le HTML et réciproquement. En ligne, une restauration JSON remplace la préparation commune après aperçu et confirmation, avec contrôle de version.
 
-Les circuits sont composés pour le groupe à partir de sources touristiques officielles et de trajets OSRM documentés. Aucun service d’IA, de réservation ou de calcul routier payant. Les nouvelles destinations ne sont pas automatiquement ajoutées aux circuits préparés.
+Les circuits sont composés pour le groupe à partir de sources touristiques officielles et de trajets OSRM documentés. Aucun service d’IA, de réservation ou de calcul routier payant. Les nouvelles destinations ne sont utilisées que lorsqu’une liaison est documentée. Les horaires non vérifiés restent signalés comme estimés.
 
 ## Publication
 
 Le dépôt conserve la version précédente dans son historique. Vercel construit la branche de travail en Preview ; la production provient de `main`. Vérifier la migration, la reprise de la sauvegarde et les écritures concurrentes sur Neon avant de fusionner. Conserver la protection Vercel des prévisualisations ; la production doit être accessible sans compte Vercel pour les voyageurs.
+
+## Comparer puis trancher
+
+« Nos voyages » classe des variantes régionales selon les votes du groupe : priorité aux lieux dont la moyenne est strictement supérieure à 4/5 avec au moins quatre avis. Les seuils, destinations imposées/exclues, transports, hébergement, véhicules, marge et plafond sont réglables. Les 12 circuits historiques restent accessibles.
+
+Les dates de référence sont du 3 au 17 février 2027 sur place (14 nuits), retour à Paris le 18. Le moteur cumule la conduite par jour, ajoute les pauses, impose Buenos Aires la veille du départ et compte chaque nuit une seule fois. Un bus arrivant au milieu de la nuit ajoute une chambre d’accueil au budget, ainsi qu’une matinée de récupération. Les horaires de février ne sont pas garantis. Pour Realicó, les variantes prévoient deux nuits et un logement payant pour neuf, sauf réglage explicite.
+
+Le budget affiche une fourchette, le montant central par personne et pour neuf, les unités et sources de chaque poste, la marge et les dépenses inconnues. Ce sont des budgets de préparation, pas des offres disponibles pour neuf : vols avec provision bagages, logement, repas, activités, véhicules, carburant et transferts. Les frais non connus restent « À chiffrer ». Un devis saisi remplace le total de la ligne pour le groupe. Les entrées obligatoires sont séparées des prestations non chiffrées ; un devis d’activité doit couvrir la prestation complète. Les logements pour neuf utilisent des repères régionaux sans inventaire de disponibilité. Les vols internationaux réservés sont exclus.
+
+« On tranche » conserve au maximum trois programmes figés avec calendrier, budget et hypothèses. Chaque participant indique son préféré, les voyages acceptables ou un blocage. Modifier un finaliste crée une nouvelle version ; chacun doit reconfirmer son avis. Le bouton « Retenir ce voyage » remplit le carnet avec cette version précise, sans supprimer les autres finalistes.
+
+### Migration de cette version
+
+Avant déploiement, exécuter `db/argentine-v2.sql` avec le propriétaire de la base (ou `node scripts/argentine-db.cjs migrate-v2` avec une connexion d’administration). Cette extension ajoute une table et deux fonctions ; elle ne réimporte aucune sauvegarde et ne supprime aucune réponse. Sauvegarder d’abord l’état actuel. Les votes anciens restent compatibles ; les onglets anciens doivent être rechargés avant de modifier le programme ou de restaurer un JSON.
+
+Les données de transport et de budget se trouvent dans `mobility.json` et `pricing.json`. Les tests couvrent les contraintes de calendrier, unités et inconnus budgétaires, l’import v1/v2, les réponses concurrentes, les coupures réseau et l’invalidation des avis sur un finaliste modifié.
