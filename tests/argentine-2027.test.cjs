@@ -259,7 +259,7 @@ test('zoom, déplacement et recentrage restent finis sans modifier les coordonn�
 
 test('scripts intégrés valides, HTML sous 13 Mo, sans dépendance réseau', () => {
   new vm.Script(extract('trip-engine'));
-  new vm.Script(extract('trip-map'));
+  new vm.Script(extract('trip-map'));new vm.Script(extract('trip-journey'));
   new vm.Script(extract('trip-app'));new vm.Script(extract('trip-decision'));
   assert.ok(Buffer.byteLength(html)<13*1024*1024);
   assert.ok(!/__DATA__|__PHOTOS__|__MAP__|__APP__/.test(html));
