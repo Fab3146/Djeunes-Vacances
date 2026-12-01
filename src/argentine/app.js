@@ -39,7 +39,7 @@
   const selection=document.activeElement instanceof HTMLInputElement?document.activeElement.selectionStart:null;
   ui.routeResult=E.suggestions(state);renderSidebar();renderTop();
   $('#main').innerHTML=({explore:renderExplorer,wishes:renderWishes,routes:Decision.renderRoutes,decision:Decision.renderDecision,notebook:()=>Decision.renderNotebook()||renderNotebook()}[ui.tab]||renderExplorer)()+footer();
-  if(state.selected||state.chosen)preparePrint();applyMapViews();
+  if(state.selected||state.chosen)preparePrint();applyMapViews();Decision.mount();
   if(focused){const el=[...document.querySelectorAll('[data-focus]')].find(x=>x.dataset.focus===focused);if(el){el.focus({preventScroll:true});if(selection!==null&&el.type==='text')el.setSelectionRange(selection,selection);}}
  }
  function navigate(tab){ui.tab=tab;render();window.scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true});}
@@ -257,6 +257,6 @@
  $('#photoDialog').addEventListener('close',()=>{ui.lightbox=null;});
  $('#dialog').addEventListener('click',event=>{if(event.target===$('#dialog')){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeDialog();}});
  window.addEventListener('beforeprint',()=>{if(state.selected||state.chosen)preparePrint();});
- const Decision=createDecisionUI({E,DATA,ui,esc,photo,icon,dateFmt,openDialog,closeDialog,save,render,toast,state:()=>state,renderClassic:renderClassicRoutes,mapControls,destinationContent,highlightPlaces});
+ const Decision=createDecisionUI({E,DATA,ui,esc,photo,photos:PHOTOS,credit,icon,dateFmt,openDialog,closeDialog,save,render,toast,state:()=>state,renderClassic:renderClassicRoutes,mapControls,destinationContent,highlightPlaces});
  if(BOOT){state=E.clone(BOOT.snapshot.state);try{const local=JSON.parse(localStorage.getItem(KEY)||'null');if(/^p[1-9]$/.test(local?.active))state.active=local.active;}catch{}cloud=A9Cloud.create({snapshot:BOOT.snapshot,url:BOOT.url,key:KEY+':pending',storage:localStorage,onChange:receiveCloud,onStatus:s=>{cloudStatus=s;renderSaveStatus();},onError:toast});render();cloud.start();setInterval(()=>{if(!document.hidden)cloud.refresh();},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloud.refresh();});window.addEventListener('online',()=>cloud.refresh());window.addEventListener('beforeunload',e=>{if(cloud.status().count){e.preventDefault();e.returnValue='';}});}else render();if(initialError)toast(initialError);
 })();
