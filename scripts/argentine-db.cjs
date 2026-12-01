@@ -5,7 +5,7 @@ const E=require('../src/argentine/engine.cjs')(require('../data/argentine/catalo
 const flatten=s=>{const f={settings:s.settings,selected:s.selected,notes:s.notes};for(const p of s.profiles){f['profile:'+p.id]=p.name;for(const [k,v]of Object.entries(p.votes))f[`vote:${p.id}:${k}`]=v;for(const[k,v]of Object.entries(p.themes))f[`theme:${p.id}:${k}`]=v;}return f;};
 (async()=>{
  const sql=neon(process.env.DATABASE_URL);const command=process.argv[2];
- if(command==='migrate'){const source=fs.readFileSync(path.join(__dirname,'../db/argentine.sql'),'utf8');const statements=source.match(/(?:\$\$[\s\S]*?\$\$|'(?:''|[^'])*'|--[^\n]*|[^;])+;/g)||[];await sql.transaction(statements.map(statement=>sql.query(statement)));console.log('Migration additive appliquée.');return;}
+ if(command==='migrate'||command==='migrate-v2'){const source=fs.readFileSync(path.join(__dirname,command==='migrate-v2'?'../db/argentine-v2.sql':'../db/argentine.sql'),'utf8');const statements=source.match(/(?:\$\$[\s\S]*?\$\$|'(?:''|[^'])*'|--[^\n]*|[^;])+;/g)||[];await sql.transaction(statements.map(statement=>sql.query(statement)));console.log('Migration additive appliquée.');return;}
  if(command!=='seed')throw Error('Utilisation: migrate | seed <fichier JSON> <identifiant>');
  const file=process.argv[3],seed=process.argv[4]||'argentine-2027';if(!file)throw Error('Fichier requis.');
  if(!/^[a-z0-9-]{1,80}$/.test(seed))throw Error('Identifiant invalide.');

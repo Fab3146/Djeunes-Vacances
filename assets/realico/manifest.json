@@ -1,0 +1,62 @@
+{
+  "realico": {
+    "images": [
+      {
+        "title": "Arrivée à Realicó par la RN 188",
+        "author": "Mardamaby",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Entrada_a_Realico_por_RN_188.jpg",
+        "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+        "path": "assets/realico/entrada.webp",
+        "sourceTitle": "Entrada a Realico por RN 188.jpg",
+        "width": 840,
+        "height": 630,
+        "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "title": "Ancienne gare de Realicó",
+        "author": "Santiago matamoro",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Realic%C3%B3.JPG",
+        "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+        "path": "assets/realico/estacion.webp",
+        "sourceTitle": "Estación Realicó.JPG",
+        "width": 750,
+        "height": 564,
+        "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "title": "Place centrale de Realicó",
+        "author": "Gonce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Realico_plaza.jpg",
+        "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+        "path": "assets/realico/plaza.webp",
+        "sourceTitle": "Realico plaza.jpg",
+        "width": 840,
+        "height": 332,
+        "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+        "checkedAt": "2026-11-30"
+      },
+      {
+        "title": "Église face à la place centrale de Realicó",
+        "author": "Gonce",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Realico_igl.jpg",
+        "article": "https://es.wikipedia.org/wiki/Realic%C3%B3",
+        "path": "assets/realico/iglesia.webp",
+        "sourceTitle": "Realico igl.jpg",
+        "width": 840,
+        "height": 630,
+        "changes": "Redimensionnement et compression WebP ; cadrage conservé.",
+        "checkedAt": "2026-11-30"
+      }
+    ]
+  }
+}

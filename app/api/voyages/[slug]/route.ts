@@ -17,12 +17,13 @@ async function mutate(req: NextRequest, slug: string, restore: boolean) {
   if (!publicOrigin || req.headers.get("origin") !== publicOrigin || req.headers.get("x-argentine-client") !== "1") return json({error: "Origine non autorisée."}, 403);
   if (!req.headers.get("content-type")?.startsWith("application/json")) return json({error: "Format invalide."}, 415);
   try {
-    const text = await req.text();if (text.length > 150000) return json({error: "Sauvegarde trop volumineuse."}, 413);
+    const text = await req.text();if (text.length > 750000) return json({error: "Sauvegarde trop volumineuse."}, 413);
     let body;try {body = JSON.parse(text);} catch {return json({error: "JSON invalide."}, 400);}
+    if (req.headers.get("x-argentine-schema") !== "2" && (restore || body?.operations?.some((op: {key?:string}) => !/^(vote|theme|profile):/.test(op.key||"")))) return json({error: "Le site a évolué. Rechargez la page pour modifier le programme ; vos votes en attente sont conservés."},426);
     const snapshot = await readSnapshot(slug);if (!snapshot) return json({error: "Voyage introuvable."}, 404);
     try {
-      if (restore && (body?.backup?.format !== "argentine-a9" || body?.backup?.version !== 1)) return json({error: "Sauvegarde incompatible."}, 400);
-      const next = restore ? await restoreState(slug, body.backup.state, body.revision, snapshot) : await changeFields(slug, body?.operations, snapshot);
+      if (restore && (body?.backup?.format !== "argentine-a9" || ![1,2].includes(body?.backup?.version))) return json({error: "Sauvegarde incompatible."}, 400);
+      const next = restore ? await restoreState(slug, {...body.backup.state, version:body.backup.version}, body.revision, snapshot) : await changeFields(slug, body?.operations, snapshot);
       return json(next);
     } catch(error) {
       if (error instanceof Conflict) return json({error: error.message, snapshot: await readSnapshot(slug)}, 409);
