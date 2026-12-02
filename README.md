@@ -48,6 +48,8 @@ Le dépôt conserve la version précédente dans son historique. Vercel construi
 
 ## Comparer puis trancher
 
+Dans « Explorer », le filtre « Note moyenne du groupe » conserve les lieux strictement au-dessus de 3, 4 ou 4,5/5, ceux à 5/5, ou ceux sans avis. Il s’applique à la grille, aux points et à la liste de la grande carte. Les couleurs indiquent une moyenne supérieure à 4 (vert), supérieure à 3 et jusqu’à 4 (ocre), de 3 ou moins (terracotta), ou l’absence d’avis (gris). Chaque lieu affiche le nombre de répondants ; les absences ne comptent jamais comme zéro. Le tri par meilleures notes départage les égalités par le nombre d’avis. Ces filtres de consultation restent propres à l’appareil et ne modifient pas les propositions de circuits.
+
 « Nos voyages » classe des variantes régionales selon les votes du groupe : priorité aux lieux dont la moyenne est strictement supérieure à 4/5 avec au moins quatre avis. Les seuils, destinations imposées/exclues, transports, hébergement, véhicules, marge et plafond sont réglables. Les 12 circuits historiques restent accessibles.
 
 Chaque proposition sur mesure et chaque finaliste présente directement son parcours sur une carte en haut à droite. Cliquer sur la carte ouvre la vue agrandie ; les couleurs distinguent voiture, avion, bus et excursions. Les tracés restent schématiques. Les photos des lieux effectivement prévus défilent toutes les six secondes, avec flèches, pause et crédits. Le défilement s’arrête pendant la consultation d’une fiche, au survol ou au focus clavier, et respecte la préférence de réduction des animations.
