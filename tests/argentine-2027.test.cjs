@@ -264,3 +264,28 @@ test('scripts intégrés valides, HTML sous 13 Mo, sans dépendance réseau', ()
   assert.ok(Buffer.byteLength(html)<13*1024*1024);
   assert.ok(!/__DATA__|__PHOTOS__|__MAP__|__APP__/.test(html));
 });
+
+test('les seuils de la carte utilisent les moyennes exactes et ignorent les absences', () => {
+  const map=vm.runInNewContext(extract('trip-map')+'\nTripMap;'),state=E.defaultState();
+  state.profiles[0].votes.ba=5;state.profiles[1].votes.ba=3;
+  const four=E.votesFor(state,'ba'),empty=E.votesFor(state,'iguazu');
+  assert.equal(four.average,4);assert.equal(four.count,2);
+  assert.equal(map.matchesScore(four,'gt3'),true);assert.equal(map.matchesScore(four,'gt4'),false);
+  assert.equal(map.matchesScore({count:9,average:4.01},'gt4'),true);
+  assert.equal(map.matchesScore({count:9,average:3},'gt3'),false);
+  assert.equal(map.matchesScore({count:2,average:4.5},'gt45'),false);
+  assert.equal(map.matchesScore({count:2,average:4.99},'five'),false);
+  assert.equal(map.matchesScore({count:1,average:5},'five'),true);
+  for(const filter of ['gt3','gt4','gt45','five'])assert.equal(map.matchesScore(empty,filter),false);
+  assert.equal(map.matchesScore(empty,'all'),true);assert.equal(map.matchesScore(empty,'unrated'),true);
+  assert.equal(map.matchesScore(four,'unrated'),false);
+});
+
+test('couleurs et tri distinguent les notes, le nombre de répondants et les lieux sans avis', () => {
+  const map=vm.runInNewContext(extract('trip-map')+'\nTripMap;');
+  const values=[{count:0,average:null},{count:1,average:5},{count:9,average:4},{count:8,average:5},{count:4,average:3}];
+  assert.deepEqual(values.map(v=>map.scoreBand(v).id),['unrated','high','medium','high','low']);
+  const sorted=[...values].sort(map.compareScores);
+  assert.deepEqual(sorted,[values[3],values[1],values[2],values[4],values[0]]);
+  assert.equal(new Set(map.scoreBands.map(b=>b.color)).size,4);
+});
